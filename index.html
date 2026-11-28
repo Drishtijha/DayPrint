@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYPRINT | Your Daily Receipt</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <p class="brand-kicker">A SMALL RECORD OF TODAY</p>
+            <h1>DAYPRINT<span aria-label="registered">®</span></h1>
+            <p class="brand-tagline">EVERY DAY LEAVES A RECEIPT.</p>
+        </header>
+
+        <section class="dashboard">
+
+            <section class="activity-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-number">01 / RECORD</p>
+                        <h2>Record your day <span aria-hidden="true">✦</span></h2>
+                        <p class="subtitle">Every little thing counts.</p>
+                    </div>
+                </div>
+
+                <form id="activityForm" novalidate>
+
+                    <label for="activityName">What did you do?</label>
+                    <input
+                        type="text"
+                        id="activityName"
+                        placeholder="e.g. JavaScript practice"
+                        maxlength="80"
+                        required
+                    >
+
+                    <label for="category">Choose category</label>
+                    <select id="category" required>
+                        <option value="Study">Study</option>
+                        <option value="Work">Work</option>
+                        <option value="Health">Health</option>
+                        <option value="Fun">Fun</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+
+                    <label for="duration">Time spent (minutes)</label>
+                    <input
+                        type="number"
+                        id="duration"
+                        placeholder="e.g. 60"
+                        min="1"
+                        max="1440"
+                        required
+                    >
+
+                    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                    <button class="primary-button" type="submit">
+                        <span>Add to my day</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                </form>
+
+                <div class="activity-heading">
+                    <h3>Today's Activities <span id="activityCount">0</span></h3>
+                    <button id="clearAllButton" class="text-button" type="button" hidden>
+                        Clear all
+                    </button>
+                </div>
+                <div id="activityList"></div>
+
+            </section>
+
+            <section class="receipt-section">
+                <div class="receipt-actions">
+                    <span>DAILY SUMMARY</span>
+                    <button id="printButton" class="print-button" type="button">
+                        Print receipt
+                    </button>
+                </div>
+
+                <div class="receipt" id="receipt">
+
+                    <h2>DAYPRINT®</h2>
+                    <p class="receipt-subtitle">YOUR DAILY RECEIPT</p>
+                    <hr>
+                    <p id="receiptDate"></p>
+                    <hr>
+
+                    <div id="receiptItems">
+                        <p class="empty-message">YOUR DAY IS WAITING TO BE PRINTED...</p>
+                    </div>
+
+                    <hr>
+                    <div class="receipt-total">
+                        <span>TOTAL TIME</span>
+                        <span id="totalTime">0 MIN</span>
+                    </div>
+                    <div class="receipt-total">
+                        <span>PRODUCTIVE TIME</span>
+                        <span id="productiveTime">0 MIN</span>
+                    </div>
+                    <hr>
+
+                    <h3>THANK YOU, FUTURE YOU!</h3>
+                    <p class="receipt-footer">KEEP MAKING YOUR DAYS COUNT.</p>
+                    <p class="receipt-code" id="receiptCode"></p>
+
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
